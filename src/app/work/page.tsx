@@ -4,7 +4,6 @@ import { industriesServed, practiceDivisions } from "@/data/company";
 import { projects } from "@/data/projects";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { Container, Section, SectionHeading } from "@/components/ui/container";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Card } from "@/components/ui/card";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ProjectsGrid } from "@/components/sections/projects-grid";
@@ -37,13 +36,7 @@ export default function WorkPage() {
         />
         <div className="pointer-events-none absolute inset-0 bg-noise" aria-hidden="true" />
 
-        <Container className="relative py-16 sm:py-22 lg:py-24">
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Work", href: "/work" },
-            ]}
-          />
+        <Container className="relative pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-10 lg:pb-18">
 
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
