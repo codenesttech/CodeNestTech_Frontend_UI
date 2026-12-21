@@ -1,0 +1,40 @@
+---
+title: "Practical Next.js Performance Checklist for Production Sites"
+excerpt: "How we keep Next.js App Router sites fast, stable, and accessible — covering Server Components, fonts, images, bundle size, and Core Web Vitals."
+category: "Engineering"
+publishedAt: "2026-12-10"
+author: "CodeNestTech Engineering Team"
+tags: ["Next.js", "Performance", "Web Vitals"]
+---
+
+Speed is rarely about one magic optimization. It is usually the result of avoiding a dozen small mistakes that quietly bloat JavaScript, shift layouts, and block rendering.
+
+Here is the exact checklist our engineers run before launching any Next.js web application.
+
+## Keep Server Components as the Default
+
+Reach for `"use client"` only at the leaves of your component tree — interactive dropdowns, forms, carousels, and theme toggles. Keeping layout shells, marketing sections, and data loaders on the server shrinks client-side JavaScript significantly.
+
+## Reserve Space for Images and Fonts
+
+- Load fonts through `next/font` so text avoids invisible flash and layout shifts.
+- Use `next/image` with explicit dimensions or aspect-ratio wrappers and set `priority` strictly on the above-the-fold hero visual.
+- Avoid heavy decorative animations on initial paint; fade sections below the fold only once they enter the viewport.
+
+## Audit Your Bundles and Dependencies
+
+Small helper libraries add up fast. Before pulling in a full date, icon, or chart package, check whether native `Intl`, tree-shaken icons, or lightweight primitives cover the requirement.
+
+## Respect Reduced Motion and Accessibility
+
+Smooth polish should never get in the way of usability:
+
+- Wrap CSS animations inside `@media (prefers-reduced-motion: reduce)` guards.
+- Ensure semantic heading order (`h1` once per page, sequential `h2`/`h3`).
+- Verify keyboard focus rings and WCAG AA contrast across both light and dark themes.
+
+## Add Structured Metadata Early
+
+Every route deserves a unique title, concise description, canonical URL, Open Graph metadata, and valid JSON-LD schema (`Organization`, `Service`, `FAQPage`, or `Article`). Pairing fast HTML with clean structured data helps both users and search crawlers understand your site immediately.
+
+Want an honest performance audit of your current website? Explore our [SEO & Site Speed service](/services/seo-performance) or send us your URL via the [contact form](/contact).
