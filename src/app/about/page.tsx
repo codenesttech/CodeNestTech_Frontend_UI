@@ -21,7 +21,6 @@ import {
 } from "@/data/company";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { Container, Section, SectionHeading } from "@/components/ui/container";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Card } from "@/components/ui/card";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -54,13 +53,7 @@ export default function AboutPage() {
         />
         <div className="pointer-events-none absolute inset-0 bg-noise" aria-hidden="true" />
 
-        <Container className="relative py-16 sm:py-22 lg:py-26">
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "About", href: "/about" },
-            ]}
-          />
+        <Container className="relative pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-10 lg:pb-18">
 
           <div className="max-w-4xl">
             <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand-orange">
