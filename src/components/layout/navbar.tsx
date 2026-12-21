@@ -45,8 +45,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-250",
         scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-xl shadow-soft"
-          : "border-b border-transparent bg-transparent"
+          ? "border-b border-border bg-background/88 backdrop-blur-xl shadow-soft"
+          : "border-b border-border/40 bg-background/70 backdrop-blur-md"
       )}
     >
       <a
@@ -59,7 +59,7 @@ export function Navbar() {
       <div
         className={cn(
           "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-250 sm:px-6 lg:px-8",
-          scrolled ? "h-16" : "h-18 sm:h-[76px]"
+          scrolled ? "h-15" : "h-16"
         )}
       >
         {/* Dual-theme Brand Logo */}

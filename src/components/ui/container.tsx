@@ -22,7 +22,7 @@ export function Section({
   return (
     <section
       className={cn(
-        "relative py-16 sm:py-20 lg:py-24",
+        "relative py-14 sm:py-16 lg:py-20",
         subtle && "bg-background-subtle border-y border-border/70",
         className
       )}
