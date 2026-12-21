@@ -1,7 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 import { Container, Section } from "@/components/ui/container";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata = buildMetadata({
@@ -12,14 +11,8 @@ export const metadata = buildMetadata({
 
 export default function PrivacyPolicyPage() {
   return (
-    <Section>
+    <Section className="pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-10 lg:pb-18">
       <Container className="max-w-3xl space-y-6">
-        <Breadcrumbs
-          items={[
-            { name: "Home", href: "/" },
-            { name: "Privacy Policy", href: "/privacy-policy" },
-          ]}
-        />
         <Badge variant="accent">Template — have a lawyer review before launch</Badge>
         <h1 className="font-heading text-3xl font-extrabold text-foreground sm:text-4xl">
           Privacy Policy
