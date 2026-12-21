@@ -4,7 +4,6 @@ import { engagementModels, hireRoles, hireSteps } from "@/data/company";
 import { siteConfig } from "@/config/site";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { Container, Section, SectionHeading } from "@/components/ui/container";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -29,14 +28,8 @@ export default function HirePage() {
         ])}
       />
 
-      <Section className="hero-glow border-b border-border/60 py-14 sm:py-20">
+      <Section className="hero-glow border-b border-border/60 pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-16">
         <Container>
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Hire Developers", href: "/hire" },
-            ]}
-          />
           <SectionHeading
             as="h1"
             align="left"
