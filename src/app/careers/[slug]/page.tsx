@@ -4,7 +4,6 @@ import { CheckCircle2, Clock, MapPin, Wallet } from "lucide-react";
 import { careerRoles, getCareerBySlug } from "@/data/careers";
 import { breadcrumbJsonLd, buildMetadata, jobPostingJsonLd } from "@/lib/seo";
 import { Container, Section } from "@/components/ui/container";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -59,15 +58,8 @@ export default async function CareerDetailPage({
         ])}
       />
 
-      <Section className="hero-glow border-b border-border/60 py-14 sm:py-20">
+      <Section className="hero-glow border-b border-border/60 pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-10 lg:pb-16">
         <Container>
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Careers", href: "/careers" },
-              { name: role.title, href: `/careers/${role.slug}` },
-            ]}
-          />
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <Badge variant="default">{role.department}</Badge>
             <Badge variant="neutral">{role.experience}</Badge>
