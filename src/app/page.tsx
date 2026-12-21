@@ -67,7 +67,7 @@ export default function HomePage() {
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute inset-0 bg-noise" aria-hidden="true" />
-        <Container className="relative py-16 sm:py-22 lg:py-28">
+        <Container className="relative pt-8 pb-14 sm:pt-10 sm:pb-18 lg:pt-12 lg:pb-20">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <Badge variant="default" className="mb-5">
