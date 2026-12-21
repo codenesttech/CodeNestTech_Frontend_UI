@@ -40,7 +40,7 @@ export async function launchProduct(scope: string) {
 
 export default function DesignSystemPage() {
   return (
-    <Section className="hero-glow">
+    <Section className="hero-glow pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-10 lg:pb-18">
       <Container className="space-y-14 max-w-5xl">
         <div>
           <Badge variant="accent" className="mb-4">
