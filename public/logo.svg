@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="CodeNestTech logo">
+  <rect width="120" height="120" rx="28" fill="#1E3A8A"/>
+  <path d="M44 36L24 60L44 84" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76 36L96 60L76 84" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 30L54 90" stroke="#F97316" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="92" cy="28" r="8" fill="#F97316"/>
+</svg>
