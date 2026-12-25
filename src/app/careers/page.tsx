@@ -1,5 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, Clock, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Clock,
+  Globe2,
+  HeartHandshake,
+  Laptop,
+  MapPin,
+  Rocket,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
 import { careerRoles, hiringProcessSteps } from "@/data/careers";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { Container, Section, SectionHeading } from "@/components/ui/container";
@@ -35,6 +46,71 @@ export default function CareersPage() {
             title="Build real software, learn fast, and grow with respectful teammates"
             description="We hire curious, dependable people who care about clean work and clear communication — whether you're a fresher, intern, or experienced specialist."
           />
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Badge variant="default">{careerRoles.length} Open Roles</Badge>
+            <Badge variant="neutral">Remote-First · India</Badge>
+            <Badge variant="neutral">Direct Mentorship</Badge>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Why Work With Us */}
+      <Section subtle>
+        <Container>
+          <SectionHeading
+            eyebrow="Life at CodeNestTech"
+            title="A calm, high-trust environment built for makers"
+            description="Everything we do is structured so you can focus on building great products and growing your skills."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                icon: Laptop,
+                title: "Remote-First Flexibility",
+                desc: "Work from where you focus best with structured async updates and sensible overlap hours.",
+              },
+              {
+                icon: Rocket,
+                title: "Real Production Impact",
+                desc: "Ship web apps, mobile apps, APIs, and AI tools used by real startups and businesses.",
+              },
+              {
+                icon: TrendingUp,
+                title: "Fast Growth & Mentorship",
+                desc: "Direct code reviews, architecture guidance, and clear milestones to level up your career.",
+              },
+              {
+                icon: Sparkles,
+                title: "Modern Engineering Stack",
+                desc: "TypeScript, Next.js, Node.js, React Native, Python, PostgreSQL, Docker, and cloud tooling.",
+              },
+              {
+                icon: HeartHandshake,
+                title: "Respectful Team Culture",
+                desc: "Transparent communication, realistic sprint planning, and zero unnecessary bureaucracy.",
+              },
+              {
+                icon: Globe2,
+                title: "Global Client Exposure",
+                desc: "Collaborate on products serving audiences in India, US, UK, and international markets.",
+              },
+            ].map((perk) => {
+              const Icon = perk.icon;
+              return (
+                <Card key={perk.title} className="p-6">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-blue-soft text-brand-blue">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-heading text-base font-bold text-foreground">
+                    {perk.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">
+                    {perk.desc}
+                  </p>
+                </Card>
+              );
+            })}
+          </div>
         </Container>
       </Section>
 
@@ -108,12 +184,30 @@ export default function CareersPage() {
               </Card>
             ))}
           </div>
-          <p className="mt-8 text-center text-sm text-foreground-muted">
-            Looking for freelance/contract projects instead?{" "}
-            <Link href="/freelancers" className="font-semibold text-brand-blue hover:underline">
-              Apply to our Freelancer Network →
-            </Link>
-          </p>
+          <div className="mt-12 rounded-2xl border border-border-strong bg-background p-7 text-center shadow-soft sm:p-9">
+            <h3 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+              Don&apos;t see a role that fits you?
+            </h3>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-foreground-muted">
+              We&apos;re always glad to meet strong developers, designers, and QA engineers. Send a
+              short note with your work or join our freelance partner network.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/contact"
+                className={cn(buttonVariants({ variant: "accent", size: "md" }))}
+              >
+                Send open application
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/freelancers"
+                className={cn(buttonVariants({ variant: "secondary", size: "md" }))}
+              >
+                Join Freelancer Network
+              </Link>
+            </div>
+          </div>
         </Container>
       </Section>
     </>
