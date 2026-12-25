@@ -1,91 +1,57 @@
 "use client";
 
-import * as React from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { placeholderTestimonials } from "@/data/company";
+import { CheckCircle2, Code2, ShieldCheck, Users } from "lucide-react";
+import { deliveryStandards } from "@/data/company";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+
+const standardIcons = [Users, Code2, ShieldCheck] as const;
 
 export function TestimonialsCarousel() {
-  const [index, setIndex] = React.useState(0);
-  const total = placeholderTestimonials.length;
-  const current = placeholderTestimonials[index];
-
-  const prev = () => setIndex((i) => (i - 1 + total) % total);
-  const next = () => setIndex((i) => (i + 1) % total);
-
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="mb-4 flex justify-center">
-        <Badge variant="accent">Placeholder feedback slots — replace with verified reviews</Badge>
-      </div>
-
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-7 shadow-soft sm:p-10">
-        <Quote className="h-9 w-9 text-[#F97316]/35" aria-hidden="true" />
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            initial={{ opacity: 0, x: 18 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -18 }}
-            transition={{ duration: 0.25 }}
-            className="mt-4"
-          >
-            <blockquote className="font-heading text-lg font-medium leading-relaxed text-foreground sm:text-xl">
-              &ldquo;{current.quote}&rdquo;
-            </blockquote>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-              <div>
-                <p className="font-heading text-sm font-bold text-foreground">{current.author}</p>
-                <p className="text-xs text-foreground-subtle">
-                  {current.role} · {current.location}
-                </p>
-              </div>
-              <Badge variant="default">{current.engagement}</Badge>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        <div className="mt-6 flex items-center justify-between">
-          <div className="flex gap-2" role="tablist" aria-label="Testimonial slides">
-            {placeholderTestimonials.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === index}
-                aria-label={`Show testimonial ${idx + 1}`}
-                onClick={() => setIndex(idx)}
-                className={cn(
-                  "h-2 rounded-full transition-all cursor-pointer",
-                  idx === index ? "w-7 bg-[#1E3A8A] dark:bg-blue-400" : "w-2 bg-border-strong"
-                )}
+    <div className="space-y-6">
+      <div className="grid gap-5 md:grid-cols-3">
+        {deliveryStandards.map((item, idx) => {
+          const Icon = standardIcons[idx % standardIcons.length];
+          return (
+            <article
+              key={item.id}
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-elevated p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-border-strong hover:shadow-card sm:p-7"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#1E3A8A] via-blue-500 to-[#EA580C] opacity-85"
               />
-            ))}
-          </div>
 
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous testimonial"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-foreground-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next testimonial"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-foreground-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-blue-soft text-brand-blue">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <Badge variant="default">{item.engagement}</Badge>
+              </div>
+
+              <h3 className="mt-5 font-heading text-lg font-bold tracking-tight text-foreground">
+                {item.author}
+              </h3>
+
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-foreground-muted">
+                {item.quote}
+              </p>
+
+              <div className="mt-6 flex items-center justify-between gap-2 border-t border-border pt-4 text-xs text-foreground-subtle">
+                <span className="inline-flex items-center gap-1.5 font-medium text-foreground-muted">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                  {item.role}
+                </span>
+                <span className="shrink-0 font-mono text-[10.5px]">{item.location}</span>
+              </div>
+            </article>
+          );
+        })}
       </div>
+
+      <p className="text-center text-xs text-foreground-subtle">
+        We publish client testimonials only with verified project permission — no fabricated reviews or borrowed logos.
+      </p>
     </div>
   );
 }
