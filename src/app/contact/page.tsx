@@ -63,8 +63,8 @@ export default function ContactPage() {
                     Book a free 30-minute call
                   </h2>
                   <p className="mt-1 text-sm text-foreground-muted">
-                    Prefer speaking live? Pick a slot directly on our calendar (placeholder link —
-                    update <code className="font-mono text-xs">NEXT_PUBLIC_BOOKING_URL</code>).
+                    Prefer speaking live? Pick a slot directly on our calendar to discuss your
+                    idea, timeline, and engineering approach with zero obligation.
                   </p>
                   <a
                     href={siteConfig.contact.bookingUrl}
@@ -122,14 +122,23 @@ export default function ContactPage() {
               </a>
             </Card>
 
-            {/* Map embed placeholder */}
-            <Card className="overflow-hidden p-0">
-              <div className="flex h-44 flex-col items-center justify-center bg-dot-pattern bg-background-subtle px-6 text-center">
-                <MapPin className="h-6 w-6 text-brand-blue" aria-hidden="true" />
-                <p className="mt-2 text-sm font-semibold text-foreground">Map Embed Placeholder</p>
-                <p className="mt-1 text-xs text-foreground-subtle">
-                  Add your verified Google Maps embed iframe once your office address is finalized.
+            {/* Global Presence & Response SLA Card */}
+            <Card className="overflow-hidden border-border-strong/70 p-0">
+              <div className="flex flex-col items-center justify-center bg-dot-pattern bg-background-subtle px-6 py-7 text-center">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-blue-soft text-brand-blue">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <p className="mt-3 font-heading text-base font-bold text-foreground">
+                  India HQ · Serving Clients Globally
                 </p>
+                <p className="mt-1 max-w-xs text-xs leading-relaxed text-foreground-muted">
+                  Async-first sprints with daily overlap across India, UK, EU, US, and Middle East
+                  time zones.
+                </p>
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  Typical reply within 1 business day
+                </div>
               </div>
             </Card>
           </div>

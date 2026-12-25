@@ -2,10 +2,15 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Building2,
   Code2,
   Globe2,
+  HeartHandshake,
+  Lightbulb,
+  Rocket,
   ShieldCheck,
+  Sparkles,
   Target,
   Telescope,
 } from "lucide-react";
@@ -230,7 +235,7 @@ export default function AboutPage() {
 
       {/* Global Delivery & Industries */}
       <div className="section-hairline" aria-hidden="true" />
-      <Section subtle id="global-delivery">
+      <Section subtle id="global" className="scroll-mt-20">
         <Container>
           <SectionHeading
             eyebrow="Global delivery model"
@@ -273,6 +278,100 @@ export default function AboutPage() {
         </Container>
       </Section>
 
+      {/* Culture & Events */}
+      <div className="section-hairline" aria-hidden="true" />
+      <Section subtle id="culture" className="scroll-mt-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Culture & events"
+            title="How our team learns, builds & ships together"
+            description="Great software comes from teams that stay curious, communicate honestly, and take genuine pride in their craft — even across remote time zones."
+          />
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Lightbulb,
+                title: "Curiosity First",
+                desc: "We test emerging tools, AI workflows, and modern frameworks in real sandboxes before adopting them in client builds.",
+                tone: "bg-amber-50 text-amber-600 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25",
+              },
+              {
+                icon: Rocket,
+                title: "Weekly Demo Days",
+                desc: "Every Friday we share working software — never just slide decks — so progress stays visible and feedback happens early.",
+                tone: "bg-blue-50 text-blue-600 border-blue-200/80 dark:bg-blue-500/15 dark:text-sky-300 dark:border-blue-400/25",
+              },
+              {
+                icon: BookOpen,
+                title: "Architecture Clinics",
+                desc: "Engineers pair on system design, database modeling, and code reviews so quality stays consistent across every project.",
+                tone: "bg-violet-50 text-violet-600 border-violet-200/80 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-400/25",
+              },
+              {
+                icon: HeartHandshake,
+                title: "Respectful Pace",
+                desc: "Clear sprints, async updates, and zero burnout culture help our builders do sharp, thoughtful work week after week.",
+                tone: "bg-emerald-50 text-emerald-600 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <SpotlightCard key={item.title} className="p-6">
+                  <span
+                    className={cn(
+                      "inline-flex h-10 w-10 items-center justify-center rounded-xl border",
+                      item.tone
+                    )}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-heading text-base font-bold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{item.desc}</p>
+                </SpotlightCard>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                tag: "Every Sprint",
+                title: "Live Build Showcases",
+                desc: "Internal and client-facing walkthroughs of newly shipped features, UX polish, and performance gains.",
+              },
+              {
+                tag: "Bi-Weekly",
+                title: "AI & Engineering Labs",
+                desc: "Hands-on sessions exploring LLM automation, Next.js patterns, testing workflows, and cloud cost tuning.",
+              },
+              {
+                tag: "Quarterly",
+                title: "Internal Hack & Polish Sprints",
+                desc: "Dedicated time to refine reusable UI kits, starter templates, documentation, and internal tools.",
+              },
+            ].map((event) => (
+              <Card key={event.title} className="flex flex-col justify-between p-6">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background-subtle px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-brand-blue">
+                    <Sparkles className="h-3 w-3 text-brand-orange" aria-hidden="true" />
+                    {event.tag}
+                  </span>
+                  <h3 className="mt-3 font-heading text-lg font-bold text-foreground">
+                    {event.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted">
+                    {event.desc}
+                  </p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       {/* Story & Timeline */}
       <Section>
         <Container className="grid gap-12 lg:grid-cols-12">
@@ -281,7 +380,7 @@ export default function AboutPage() {
               align="left"
               eyebrow="Our journey"
               title="Built to replace vendor friction with clarity"
-              description="Customize these milestone entries in src/data/company.ts with your exact founding year and company highlights."
+              description="From focused product builds to a multi-practice engineering partner serving startups and growing businesses across India and globally."
             />
           </div>
           <div className="lg:col-span-7 space-y-4">
