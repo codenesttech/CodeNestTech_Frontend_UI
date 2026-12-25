@@ -3,6 +3,7 @@ import { Container, Section, SectionHeading } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { CodeBlock } from "@/components/ui/code-block";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { NestDivider } from "@/components/layout/nest-divider";
 import { DesignSystemDemos } from "@/components/sections/design-system-demos";
 
 export const metadata = buildMetadata({
@@ -54,9 +55,11 @@ export default function DesignSystemPage() {
           />
         </div>
 
-        {/* Logos */}
+        {/* Dual-theme Logo & Nest-to-Code Divider */}
         <section className="space-y-4">
-          <h2 className="font-heading text-2xl font-bold text-foreground">Logo Variants</h2>
+          <h2 className="font-heading text-2xl font-bold text-foreground">
+            Logo Variants &amp; &ldquo;From Nest to Code&rdquo; Motif
+          </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex items-center justify-center rounded-2xl border border-border bg-surface-1 p-8">
               <BrandLogo size="lg" showTagline />
@@ -64,6 +67,12 @@ export default function DesignSystemPage() {
             <div className="flex items-center justify-center rounded-2xl border border-border bg-surface-2 p-8">
               <BrandLogo size="md" />
             </div>
+          </div>
+          <div className="rounded-2xl border border-border bg-surface-1 px-6 py-8">
+            <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-widest text-foreground-subtle">
+              Recurring section divider motif
+            </p>
+            <NestDivider />
           </div>
         </section>
 

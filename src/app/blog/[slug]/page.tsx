@@ -72,7 +72,7 @@ export default async function BlogPostPage({
           <Badge variant="default" className="mb-4">
             {post.category}
           </Badge>
-          <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="font-heading text-fluid-hero font-extrabold text-foreground">
             {post.title}
           </h1>
           <p className="mt-4 text-lg text-foreground-muted">{post.excerpt}</p>

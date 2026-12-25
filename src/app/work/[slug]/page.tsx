@@ -62,7 +62,7 @@ export default async function ProjectDetailPage({
             )}
           </div>
 
-          <h1 className="max-w-4xl font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="max-w-4xl font-heading text-fluid-hero font-extrabold text-foreground">
             {project.title}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-foreground-muted">{project.summary}</p>
