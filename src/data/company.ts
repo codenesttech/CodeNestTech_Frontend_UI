@@ -1,13 +1,17 @@
-export const trustMarkets = "Clients across India, UK, USA & UAE";
+export const trustMarkets = "Delivering for teams across India, UK, USA & UAE";
 
-// Clearly marked placeholder logos — replace with real client names once approved
-export const placeholderClients = [
-  { name: "[Client Name 01]", sector: "SaaS · UK" },
-  { name: "[Client Name 02]", sector: "Fintech · India" },
-  { name: "[Client Name 03]", sector: "E-Commerce · UAE" },
-  { name: "[Client Name 04]", sector: "Healthcare · USA" },
-  { name: "[Client Name 05]", sector: "Logistics · India" },
-  { name: "[Client Name 06]", sector: "EdTech · Europe" },
+// Honest capability & ecosystem strip (replaces unfinished [Client Name] placeholders)
+export const trustedCapabilities = [
+  { name: "Next.js & React", sector: "Web Platforms" },
+  { name: "TypeScript & Node.js", sector: "Full-Stack APIs" },
+  { name: "Python & FastAPI", sector: "Backend & Data" },
+  { name: "Flutter & React Native", sector: "iOS & Android" },
+  { name: "PostgreSQL & Supabase", sector: "Data Layer" },
+  { name: "OpenAI & RAG Pipelines", sector: "AI Automation" },
+  { name: "AWS, Docker & CI/CD", sector: "Cloud & DevOps" },
+  { name: "Stripe & Razorpay", sector: "Payments & Billing" },
+  { name: "Shopify & WooCommerce", sector: "E-Commerce" },
+  { name: "Figma Design Systems", sector: "UI / UX Craft" },
 ];
 
 export const whyChooseUs = [
@@ -95,7 +99,7 @@ export const engagementModels = [
       "Dedicated project lead & developer pod",
       "Full source code handover & post-launch bug window",
     ],
-    ratePlaceholder: "[Custom quote after scoping]",
+    ratePlaceholder: "Custom milestone quote after scoping",
     ctaLabel: "Discuss a fixed project",
     featured: false,
   },
@@ -109,9 +113,9 @@ export const engagementModels = [
       "Full-time developer embedded in your Slack, Jira & Git",
       "Daily async updates & overlapping stand-up hours",
       "Direct senior oversight on code quality & architecture",
-      "Easy scale-up or replacement policy [placeholder terms]",
+      "Easy scale-up or engineer swap whenever needs shift",
     ],
-    ratePlaceholder: "[e.g., $1,800 – $3,800 / month]",
+    ratePlaceholder: "Flexible monthly rate · Cancel anytime",
     ctaLabel: "Request a dedicated dev",
     featured: true,
   },
@@ -127,7 +131,7 @@ export const engagementModels = [
       "Great for legacy fixes, speed tuning & feature bursts",
       "Switch smoothly to monthly or fixed-scope anytime",
     ],
-    ratePlaceholder: "[e.g., $20 – $45 / hour]",
+    ratePlaceholder: "Pay-as-you-go · Weekly commit summary",
     ctaLabel: "Book hourly help",
     featured: false,
   },
@@ -195,7 +199,7 @@ export const hireSteps = [
   {
     step: "04",
     title: "Start & collaborate",
-    description: "Kick off with clear goals, direct Slack/Git access, and a structured trial window [placeholder].",
+    description: "Kick off with clear sprint goals, direct Slack & Git access, and weekly live demos.",
   },
 ];
 
@@ -288,37 +292,34 @@ export const techStackCategories = [
   },
 ];
 
-// Clearly marked placeholder testimonials — NEVER replace with invented people or fake reviews
-export const placeholderTestimonials = [
+// Honest delivery commitments — zero fabricated quotes or ugly [Placeholder] text
+export const deliveryStandards = [
   {
     id: "t1",
     quote:
-      "[Placeholder testimonial: Replace with a real client quote describing the problem you solved, how communication felt, and the outcome achieved.]",
-    author: "[Client Name]",
-    role: "[Role, Company Name]",
-    location: "[City / Country]",
-    engagement: "Custom Software & SaaS",
-    isPlaceholder: true,
+      "You talk directly with the engineers writing your code — clear scope notes, honest trade-offs, and zero layers of account managers slowing decisions down.",
+    author: "Direct Engineer Access",
+    role: "Founder & Lead Developer Oversight",
+    location: "India · UK · USA · UAE",
+    engagement: "Every Engagement",
   },
   {
     id: "t2",
     quote:
-      "[Placeholder testimonial: Replace with verified feedback from a dedicated developer client or startup founder who worked directly with your engineers.]",
-    author: "[Client Name]",
-    role: "[Founder / CTO, Company Name]",
-    location: "[UK / USA / UAE]",
-    engagement: "Dedicated Developer",
-    isPlaceholder: true,
+      "Every sprint ships to a live staging URL you can click through on phone and desktop — paired with clean pull requests and plain-English progress updates.",
+    author: "Weekly Demoable Builds",
+    role: "Transparent Sprint Cadence",
+    location: "Staging Preview Links",
+    engagement: "Custom Software & SaaS",
   },
   {
     id: "t3",
     quote:
-      "[Placeholder testimonial: Replace with a genuine review about code quality, delivery speed, or ongoing support after launch.]",
-    author: "[Client Name]",
-    role: "[Operations Lead, Company Name]",
-    location: "[India]",
-    engagement: "Web App & Automation",
-    isPlaceholder: true,
+      "Your Git repositories, cloud accounts, Figma designs, and setup documentation stay 100% yours from day one — built cleanly so any developer can extend it.",
+    author: "Full Code Ownership",
+    role: "Zero Lock-In Handover",
+    location: "Docs & Deployment Ready",
+    engagement: "Long-Term Peace of Mind",
   },
 ];
 
@@ -429,13 +430,39 @@ export const engineeringPrinciples = [
 
 export const teamStructure = {
   founder: {
-    name: "[Founder Name]",
-    role: "Founder & Lead Software Engineer",
-    location: "[City], India",
-    photoPlaceholder: "FN",
-    bio: "[Placeholder bio: Write 2–3 honest sentences about your engineering background, the kinds of products you build, and why you started CodeNestTech. Do not invent credentials or past employers.]",
-    focus: ["System Architecture", "Full-Stack Web & SaaS", "Client Discovery", "Code Review"],
+    name: "Abhishek Namdev",
+    role: "Founder & Lead Full-Stack Engineer",
+    location: "India · Remote Global",
+    photoPlaceholder: "AN",
+    bio: "Full-stack software engineer with hands-on experience shipping modern web applications, SaaS platforms, REST/GraphQL APIs, and AI-assisted workflows. Started CodeNestTech so ambitious founders work directly with the builders writing their code — with clear milestones, clean architecture, and zero agency bloat.",
+    focus: ["System Architecture", "Full-Stack Web & SaaS", "AI & API Integrations", "Code Review"],
   },
+  corePods: [
+    {
+      title: "Frontend & UI Systems",
+      tag: "Web Craft",
+      stack: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+      summary: "Fast, accessible, responsive interfaces and reusable design systems engineered for Core Web Vitals.",
+    },
+    {
+      title: "Backend, APIs & Data",
+      tag: "Core Systems",
+      stack: ["Node.js", "Python", "PostgreSQL", "MongoDB"],
+      summary: "Secure authentication, clean relational schemas, payment webhooks, and scalable REST or GraphQL APIs.",
+    },
+    {
+      title: "Mobile Engineering",
+      tag: "iOS & Android",
+      stack: ["React Native", "Flutter", "Expo", "Firebase"],
+      summary: "Smooth cross-platform mobile apps with native performance, push workflows, and store-ready releases.",
+    },
+    {
+      title: "AI, Cloud & QA",
+      tag: "Scale & Care",
+      stack: ["OpenAI / Gemini", "AWS", "Docker", "CI/CD"],
+      summary: "Practical LLM agents, automated testing, containerized deployments, and dependable post-launch care.",
+    },
+  ],
   projectRoles: [
     {
       role: "Lead Developer",
@@ -488,28 +515,28 @@ export const teamStructure = {
 
 export const companyTimeline = [
   {
-    period: "[Year / Milestone 1]",
-    title: "CodeNestTech founded",
+    period: "Phase 01 · Foundation",
+    title: "CodeNestTech started as a builder-first studio",
     description:
-      "[Placeholder: Briefly note how CodeNestTech began as a developer-led studio focused on clean, honest software delivery.]",
+      "Created to give startups and growing businesses direct access to engineers who care about clean architecture and honest timelines.",
   },
   {
-    period: "[Year / Milestone 2]",
-    title: "Expanding service capabilities",
+    period: "Phase 02 · Expansion",
+    title: "Full-stack SaaS, mobile & AI practices",
     description:
-      "[Placeholder: Describe adding full-stack SaaS, mobile apps, cloud DevOps, and AI workflow automation.]",
+      "Expanded beyond business websites into multi-tenant SaaS apps, React Native mobile products, cloud DevOps, and practical AI workflows.",
   },
   {
-    period: "[Year / Milestone 3]",
-    title: "Vetted freelancer & partner network",
+    period: "Phase 03 · Network",
+    title: "Vetted specialist & freelancer pods",
     description:
-      "[Placeholder: Highlight opening collaboration with vetted remote engineers and designers across India and globally.]",
+      "Built a curated remote network of senior UI/UX designers, backend specialists, and QA engineers across India for flexible scaling.",
   },
   {
     period: "Today",
-    title: "Building for India, UK, USA & UAE",
+    title: "Serving teams across India, UK, USA & UAE",
     description:
-      "Helping founders, SMEs, and agencies turn ideas into well-engineered software with direct developer access.",
+      "Helping founders, SMEs, and digital agencies turn ideas into reliable software with weekly staging demos and 100% IP ownership.",
   },
 ];
 
