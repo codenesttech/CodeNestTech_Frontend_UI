@@ -1,54 +1,56 @@
 # CodeNestTech — Design System (`DESIGN.md`)
 
-A calm, precise, engineering-studio aesthetic designed **dark-mode first** with a polished **light mode** and **system preference** toggle (`next-themes`).
+**Phase 0 Design Specification — "From Nest to Code"**
+Dark-mode first engineering studio palette (`#070B16` near-black navy), polished light mode, and system theme option via `next-themes`.
 
 ---
 
 ## 1. Theme Strategy
-- **Default:** `dark` (`#0A0F1E` near-black navy), with `Light` and `System` options inside the navbar `ThemeToggle` dropdown.
-- **No flash on load:** `suppressHydrationWarning` on `<html>`, CSS-swapped dual-theme `<BrandLogo />`, and theme-matched `color-scheme` + `<meta name="theme-color">`.
-- **Single source of truth:** All tokens live as CSS variables in `src/app/globals.css` and are mapped into Tailwind v4 via `@theme inline`.
+- **Default:** `dark` (`#070B16`), with `Light`, `Dark`, and `System` options inside the navbar `ThemeToggle`.
+- **Zero flash:** `suppressHydrationWarning` on `<html>`, CSS-swapped dual-theme `<BrandLogo />`, matching `color-scheme` and `<meta name="theme-color">`.
+- **Navigation rule (strict):** Navbar contains `Services` (mega-menu), `Work`, `About`, `Blog`, `Contact`, Search (`Ctrl/Cmd+K` via `cmdk`), ThemeToggle, and `Book a free call`. Footer houses `Team`, `Careers`, `Pricing`, and legal pages.
 
 ---
 
-## 2. Color Tokens & Verified WCAG 2.2 AA Contrast
+## 2. Design Tokens & Verified WCAG 2.2 AA Contrast
 
-| Role | Dark Theme | Light Theme | Verified Ratio |
+| Role | Dark Theme | Light Theme | Measured Ratio |
 | --- | --- | --- | --- |
-| Background | `#0A0F1E` | `#FFFFFF` | — |
-| Surface 1 / 2 / 3 | `#0F1629` / `#151D35` / `#1C2645` | `#F8FAFC` / `#F1F5F9` / `#E2E8F0` | — |
-| Foreground on BG | `#E6EAF5` | `#0F172A` | **15.87:1** / **17.85:1** (PASS AA) |
-| Muted Foreground on S1 | `#94A3B8` | `#475569` | **7.02:1** / **7.24:1** (PASS AA) |
-| Subtle Text on S1 | `#8292AB` *(upgraded from `#64748B`)* | `#64748B` | **5.20:1+** (PASS AA) |
-| Solid Primary Button | `#2563EB` w/ `#FFFFFF` *(upgraded from `#3B82F6`)* | `#1E3A8A` w/ `#FFFFFF` | **5.17:1** / **10.36:1** (PASS AA) |
-| Brand Link / Icon Blue | `#60A5FA` on `#0F1629` | `#1E3A8A` on `#FFFFFF` | **7.08:1** / **10.36:1** (PASS AA) |
-| Accent CTA Button | `#FB923C` w/ **`#0B1020`** | `#C2410C` w/ `#FFFFFF` *(upgraded from `#EA580C`)* | **8.37:1** / **5.18:1** (PASS AA) |
+| Background | `#070B16` | `#FFFFFF` | — |
+| Surface 1 / 2 / 3 | `#0D1426` / `#131C35` / `#1A2547` | `#F7F9FC` / `#EEF2F8` / `#E2E8F2` | — |
+| Foreground on BG / S1 | `#E8ECF7` | `#0B1220` | **16.63:1 / 15.52:1** (D) · **18.72:1 / 17.75:1** (L) |
+| Muted Foreground on S1 | `#9AA7BD` | `#475569` | **7.54:1** (D) · **7.18:1** (L) |
+| Brand Primary (icons/glows/links) | `#4C8DFF` / `#6EA2FF` | `#1E3A8A` | **6.14:1** / **7.23:1** (D) · **10.36:1** (L) |
+| Solid Primary Button (`--primary-solid`) | `#2563EB` + `#FFFFFF` *(AA fix vs `#4C8DFF`)* | `#1E3A8A` + `#FFFFFF` | **5.17:1** (D) · **10.36:1** (L) |
+| Accent CTA Button (`--accent`) | `#FF8A3D` + **`#0B1020`** | `#C2410C` + `#FFFFFF` *(AA fix vs `#EA580C`)* | **8.07:1** (D) · **5.18:1** (L) |
 
-> **Why we adjusted three shades:** Raw `#3B82F6` w/ white (`3.68:1`), raw `#EA580C` w/ white (`3.56:1`), and `#64748B` on `#0A0F1E` (`4.01:1`) failed 4.5:1 body-text AA. Adjusting them keeps the exact visual personality while guaranteeing WCAG 2.2 AA readability everywhere.
-
----
-
-## 3. When to Use Blue vs. Orange
-- **Blue carries the brand (~95% of UI):** navigation active states, icon containers, links, gradients, subtle card hover borders, architecture accents, and structural hierarchy.
-- **Orange is reserved for ~5% of UI:** primary conversion CTAs (*Book a free call*, form submit), key highlight dots, active step badges, and sparing emphasis inside hero copy.
+> **WCAG fixes applied:**
+> - Raw `#4C8DFF` with white text was **3.20:1** (`LARGE ONLY`) → kept `#4C8DFF` for brand icons/glows/rings and introduced `--primary-solid: #2563EB` (**5.17:1 AA**) for solid blue buttons with white text.
+> - Raw `#EA580C` with white text was **3.56:1** (`LARGE ONLY`) → kept `#EA580C` for decorative accents/gradients and set `--accent: #C2410C` (**5.18:1 AA**) on light-mode CTA buttons.
 
 ---
 
-## 4. Typography & Scale
-- **Display / Headings:** `Plus Jakarta Sans` (`--font-plus-jakarta`), tight tracking (`-0.025em`), `line-height: 1.07–1.15`.
-- **Body:** `Inter` (`--font-inter`), `line-height: 1.6`.
-- **Code / Artifacts:** `JetBrains Mono` (`--font-jetbrains-mono`).
-- **Fluid utilities:** `.text-fluid-hero` (`clamp(2.6rem, 5.2vw, 4.75rem)`), `.text-fluid-h2` (`clamp(1.9rem, 3.6vw, 3.1rem)`), `.text-fluid-h3` (`clamp(1.25rem, 2vw, 1.7rem)`).
+## 3. Blue vs. Orange Usage
+- **Blue (~95% of interface):** brand structure, icons, nav states, active tabs, glows, focus rings, card hover borders.
+- **Orange (~5% of interface):** primary conversion CTA (`Book a free call`, form submit), glowing node inside the "From Nest to Code" motif, tiny status dots, and sparing hero highlight accents.
 
 ---
 
-## 5. Depth, Surfaces & Motion
-- **Dark mode depth:** Crisp `1px` borders (`rgba(255,255,255,0.08–0.16)`), layered navy surfaces (`surface-1/2/3`), subtle radial glows, and optional cursor spotlight (`SpotlightCard`).
-- **Light mode depth:** Soft layered drop shadows + subtle borders.
-- **Atmosphere:** `.hero-glow`, masked `.bg-grid-pattern`, ultra-subtle `.bg-noise`, and `.section-hairline` dividers.
-- **Motion rules (`src/components/motion/variants.ts`):** Animate `transform` and `opacity` only (`cubic-bezier(0.22, 1, 0.36, 1)`, durations `0.24–0.55s`, reveal once on scroll). All float, shine sweep, marquee, and spotlight animations respect `prefers-reduced-motion`.
+## 4. Signature Motif: "From Nest to Code"
+- Soft rounded **nest curve** framing clean **code brackets** and a glowing orange **idea node** (`<BrandLogo />`).
+- Reusable `<NestDivider />` hairline with subtle nest curves between page sections.
 
 ---
 
-## 6. Review All Components Live
-Visit **`/design-system`** (`noindex`) while running `npm run dev` to inspect tokens, logos, typography, buttons, forms, spotlight cards, dual-theme Shiki code blocks, toasts, tabs, and accordions across Dark, Light, and System modes.
+## 5. Typography & Fluid Scale
+- **Display:** `Plus Jakarta Sans` (`--font-plus-jakarta`) · **Body:** `Inter` (`--font-inter`) · **Code:** `JetBrains Mono` (`--font-jetbrains-mono`).
+- `.text-fluid-hero`: `clamp(2.85rem, 5.4vw, 5.15rem)`, line-height `1.05`, tracking `-0.028em`.
+- `.text-fluid-h2`: `clamp(1.95rem, 3.8vw, 3.3rem)`, line-height `1.1`.
+- `.text-fluid-h3`: `clamp(1.35rem, 2.2vw, 1.85rem)`, line-height `1.22`.
+
+---
+
+## 6. Motion & Review
+- Shared variants in `src/components/motion/variants.ts` (ease `[0.22, 1, 0.36, 1]`, transform + opacity only).
+- Global `prefers-reduced-motion` support disables floating, marquee, shine sweep, and spotlight effects.
+- Review every token and interactive component live at **`/design-system`** (`noindex`).
