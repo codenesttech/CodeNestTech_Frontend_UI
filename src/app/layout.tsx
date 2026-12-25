@@ -6,11 +6,14 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { ProductAdventureBanner } from "@/components/sections/product-adventure-banner";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { CookieBanner } from "@/components/layout/cookie-banner";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { GlowCursor } from "@/components/layout/glow-cursor";
 import { Analytics } from "@/components/layout/analytics";
 import { JsonLd } from "@/components/ui/json-ld";
+import { getAllPosts } from "@/lib/blog";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -35,7 +38,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0f1e" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b16" },
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
   width: "device-width",
@@ -78,6 +81,12 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const commandPosts = getAllPosts().map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    category: post.category,
+  }));
+
   return (
     <html
       lang="en"
@@ -89,10 +98,12 @@ export default function RootLayout({
           <JsonLd data={organizationJsonLd()} />
           <JsonLd data={websiteJsonLd()} />
           <ScrollProgress />
-          <Navbar />
+          <GlowCursor />
+          <Navbar posts={commandPosts} />
           <main id="main-content" className="flex-1">
             {children}
           </main>
+          <ProductAdventureBanner />
           <Footer />
           <WhatsAppFab />
           <CookieBanner />
