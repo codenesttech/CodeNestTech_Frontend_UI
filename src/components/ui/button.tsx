@@ -8,9 +8,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Brand blue solid button (WCAG AA 5.17:1+ in dark, 10.36:1 in light)
+        // Brand blue solid button (WCAG AA 5.17:1 dark, 10.36:1 light)
         primary:
-          "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
+          "bg-primary-solid text-primary-foreground shadow-sm hover:brightness-110",
         // Signature orange CTA with inner highlight + shine sweep (WCAG AA 8.37:1 dark, 5.18:1 light)
         accent:
           "btn-shine bg-accent text-accent-foreground hover:bg-brand-orange-hover",

@@ -64,10 +64,10 @@ export function SectionHeading({
       )}
       <Heading
         className={cn(
-          "font-heading font-bold tracking-tight text-foreground",
+          "font-heading text-foreground",
           as === "h1"
-            ? "text-fluid-hero"
-            : "text-fluid-h2"
+            ? "text-fluid-hero font-extrabold"
+            : "text-fluid-h2 font-bold"
         )}
       >
         {title}
