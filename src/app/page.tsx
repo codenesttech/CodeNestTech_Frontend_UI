@@ -1,58 +1,72 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeIndianRupee,
+  Award,
   Check,
-  FileCode2,
-  KeyRound,
-  LifeBuoy,
-  MessageSquare,
-  Zap,
+  Cloud,
+  Globe,
+  Layers,
+  Layout,
+  Mail,
+  MessageCircle,
+  Palette,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Target,
+  Telescope,
+  Users,
+  Workflow,
+  Wrench,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
-import { featuredServices, services } from "@/data/services";
+import { getWhatsAppUrl, siteConfig } from "@/config/site";
+import { homeFaqs } from "@/data/company";
 import {
-  engagementModels,
-  homeFaqs,
-  industriesServed,
-  placeholderClients,
-  practiceDivisions,
-  trustMarkets,
-  whyChooseUs,
-} from "@/data/company";
-import { featuredProjects } from "@/data/projects";
+  CERTIFICATE_PLACEHOLDERS,
+  CORE_SERVICES,
+  EXPERIENCE_TIMELINE_PLACEHOLDERS,
+  PHASE1_TECH_STACK,
+  PRODUCT_FEATURES,
+  REAL_TESTIMONIALS,
+  SERVICE_PLANS,
+  SOLUTIONS_LIST,
+  TEAM_ROLES_PREVIEW,
+  WHY_CHOOSE_PILLARS,
+  type CoreService,
+} from "@/data/phase1";
 import { buildMetadata, faqJsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { Container, Section, SectionHeading } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Accordion } from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Reveal } from "@/components/motion/reveal";
 import { HeroVisual } from "@/components/sections/hero-visual";
-import { ServiceCard } from "@/components/sections/service-card";
-import { ProjectCard } from "@/components/sections/project-card";
-import { TechStackTabs } from "@/components/sections/tech-stack-tabs";
-import { ProcessStorytelling } from "@/components/sections/process-storytelling";
-import { TestimonialsCarousel } from "@/components/sections/testimonials-carousel";
+import { ServicesShowcase } from "@/components/sections/services-showcase";
+import { FeaturedProjectsFilter } from "@/components/sections/featured-projects-filter";
+import { DeliveryTimeline } from "@/components/sections/delivery-timeline";
 import { QuickEnquiryForm } from "@/components/forms/quick-enquiry-form";
 import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
-  title: `${siteConfig.name} — Custom Software, SaaS, Web, Mobile & AI Studio`,
+  title: `${siteConfig.name} — From Idea to Launch. We Build Your Entire Digital Product.`,
   description:
-    "Developer-led software development company in India. Build custom software, SaaS, web & mobile apps, AI automations, or hire dedicated developers with full code ownership.",
+    "Digital product development company with developers across frontend, backend, full-stack, mobile, UI/UX, AI, QA, DevOps, and project management.",
   path: "/",
 });
 
-const whyIconMap = {
-  "message-square": MessageSquare,
-  zap: Zap,
-  "file-code": FileCode2,
-  "key-round": KeyRound,
-  "badge-indian-rupee": BadgeIndianRupee,
-  "life-buoy": LifeBuoy,
-} as const;
+const serviceIconMap: Record<CoreService["icon"], typeof Globe> = {
+  globe: Globe,
+  smartphone: Smartphone,
+  layout: Layout,
+  server: Server,
+  palette: Palette,
+  sparkles: Sparkles,
+  cloud: Cloud,
+  shield: ShieldCheck,
+  wrench: Wrench,
+};
 
 export default function HomePage() {
   return (
@@ -61,418 +75,543 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       {/* 1. HERO */}
-      <section className="relative overflow-hidden hero-glow">
+      <section className="relative overflow-hidden hero-glow border-b border-border/60">
         <div
-          className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_82%)]"
+          className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_88%)]"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 bg-noise" aria-hidden="true" />
-        <Container className="relative pt-8 pb-14 sm:pt-10 sm:pb-18 lg:pt-12 lg:pb-20">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
-              <Badge variant="default" className="mb-5">
-                <span className="h-2 w-2 rounded-full bg-brand-orange" aria-hidden="true" />
-                Founder-led software studio · {siteConfig.tagline}
-              </Badge>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-1/2 h-[420px] w-[520px] -translate-y-1/2 rounded-full bg-gradient-to-br from-blue-500/12 via-violet-500/10 to-orange-400/10 blur-3xl dark:from-blue-500/20 dark:via-violet-500/15 dark:to-orange-400/12"
+        />
+        <Container className="relative pt-10 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+            {/* Left Copy Column — unified max-w-xl alignment rail */}
+            <div className="lg:col-span-6 flex flex-col justify-center">
+              <div className="w-full max-w-xl">
+                <h1 className="font-heading text-fluid-hero font-extrabold text-foreground">
+                  From Idea to Launch.
+                  <span className="mt-1 block bg-gradient-to-r from-[#1E3A8A] via-blue-600 to-violet-600 bg-clip-text text-transparent dark:from-blue-400 dark:via-sky-300 dark:to-violet-400">
+                    We Build Your Entire
+                    <br />
+                    Digital Product.
+                  </span>
+                </h1>
 
-              <h1 className="font-heading text-fluid-hero font-extrabold text-foreground">
-                Turning ambitious ideas into{" "}
-                <span className="bg-gradient-to-r from-[#1E3A8A] via-blue-600 to-[#EA580C] bg-clip-text text-transparent dark:from-blue-400 dark:via-sky-300 dark:to-[#FB923C]">
-                  working software.
-                </span>
-              </h1>
+                <p className="mt-5 text-[15px] leading-[1.68] text-foreground-muted sm:text-base">
+                  Full-stack web, mobile, UI/UX, AI, QA, and cloud — one dependable team taking your
+                  product from concept to launch and beyond.
+                </p>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground-muted sm:text-lg">
-                CodeNestTech is a developer-led software company in India building custom SaaS, web
-                &amp; mobile apps, AI automations, and dedicated engineering teams — with clean code
-                and direct access to the people who build it.
-              </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/quote"
+                    className={cn(
+                      buttonVariants({ variant: "accent", size: "lg" }),
+                      "shadow-md shadow-orange-600/15"
+                    )}
+                  >
+                    Start Your Project
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/work"
+                    className={cn(
+                      buttonVariants({ variant: "secondary", size: "lg" }),
+                      "bg-surface hover:bg-surface-muted border-border shadow-xs"
+                    )}
+                  >
+                    View Our Work
+                  </Link>
+                </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/contact#book"
-                  className={cn(buttonVariants({ variant: "accent", size: "lg" }))}
-                >
-                  Book a free call
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="#process"
-                  className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
-                >
-                  See how we work
-                </a>
-              </div>
+                {/* Aligned 3-Column Trust Strip — single-line labels, zero awkward wrapping */}
+                <div className="mt-8 grid grid-cols-3 gap-2.5 border-t border-border/80 pt-5 sm:gap-3">
+                  <div className="rounded-xl border border-border/80 bg-surface/90 px-3 py-2.5 shadow-xs transition-colors hover:border-blue-500/40 dark:bg-white/[0.03] sm:px-3.5 sm:py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-500/10 text-blue-600 dark:bg-blue-400/15 dark:text-sky-300">
+                        <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <p className="whitespace-nowrap font-heading text-sm font-extrabold tracking-tight text-foreground sm:text-[15px]">
+                        9 Services
+                      </p>
+                    </div>
+                    <p className="mt-1.5 truncate text-[11px] font-medium text-foreground-subtle sm:text-xs">
+                      Full-stack scope
+                    </p>
+                  </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-foreground-subtle">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  Direct developer access
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  100% code ownership
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  NDA friendly
-                </span>
+                  <div className="rounded-xl border border-border/80 bg-surface/90 px-3 py-2.5 shadow-xs transition-colors hover:border-violet-500/40 dark:bg-white/[0.03] sm:px-3.5 sm:py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-violet-500/10 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300">
+                        <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <p className="whitespace-nowrap font-heading text-sm font-extrabold tracking-tight text-foreground sm:text-[15px]">
+                        8 Stages
+                      </p>
+                    </div>
+                    <p className="mt-1.5 truncate text-[11px] font-medium text-foreground-subtle sm:text-xs">
+                      Idea to launch
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-border/80 bg-surface/90 px-3 py-2.5 shadow-xs transition-colors hover:border-emerald-500/40 dark:bg-white/[0.03] sm:px-3.5 sm:py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-300">
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <p className="whitespace-nowrap font-heading text-sm font-extrabold tracking-tight text-foreground sm:text-[15px]">
+                        100% IP
+                      </p>
+                    </div>
+                    <p className="mt-1.5 truncate text-[11px] font-medium text-foreground-subtle sm:text-xs">
+                      Full code yours
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            {/* Right MacBook Laptop Screen Column */}
+            <div className="lg:col-span-6 flex items-center justify-center lg:justify-end">
               <HeroVisual />
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 2. TRUST STRIP & PLACEHOLDER MARQUEE */}
-      <section className="border-b border-border bg-background-subtle py-10">
-        <Container>
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-foreground-subtle">
-            {trustMarkets} · <span className="text-[#F97316]">Placeholder client slots</span>
-          </p>
-          <div className="relative mt-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <div className="animate-marquee gap-4">
-              {[...placeholderClients, ...placeholderClients].map((client, idx) => (
-                <div
-                  key={`${client.name}-${idx}`}
-                  className="mx-2 flex min-w-[200px] flex-col items-center justify-center rounded-2xl border border-dashed border-border-strong bg-surface px-5 py-3.5 text-center"
-                >
-                  <span className="font-heading text-sm font-bold text-foreground-muted">
-                    {client.name}
-                  </span>
-                  <span className="text-[11px] text-foreground-subtle">{client.sector}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {siteConfig.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-border bg-surface p-5 text-center shadow-soft"
-              >
-                <p className="font-heading text-2xl font-extrabold text-brand-blue sm:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-foreground">{stat.label}</p>
-                <p className="text-xs text-foreground-subtle">{stat.note}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* 3. ENTERPRISE PRACTICE DIVISIONS */}
-      <Section id="practices">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Multi-practice capabilities"
-              title="Structured like a global consultancy, fast like a startup"
-              description="Four integrated engineering practices work together under one roof — covering product engineering, AI & automation, cloud reliability, and digital experience."
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {practiceDivisions.map((practice, idx) => (
-              <Reveal key={practice.id} delay={idx * 0.05} className="h-full">
-                <Link href={practice.href} className="group block h-full">
-                  <Card hover className="flex h-full flex-col p-7">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold tracking-widest text-brand-orange">
-                        PRACTICE {practice.code}
-                      </span>
-                      <ArrowRight
-                        className="h-4 w-4 text-foreground-subtle transition-transform group-hover:translate-x-1 group-hover:text-brand-blue"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h3 className="mt-3 font-heading text-xl font-bold text-foreground group-hover:text-brand-blue">
-                      {practice.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
-                      {practice.description}
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-border pt-4">
-                      {practice.capabilities.map((cap) => (
-                        <span
-                          key={cap}
-                          className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-[11px] font-medium text-foreground-muted"
-                        >
-                          {cap}
-                        </span>
-                      ))}
-                    </div>
-                  </Card>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-subtle">
-            <span className="font-semibold uppercase tracking-wider text-foreground-muted mr-1">
-              Industries:
-            </span>
-            {industriesServed.map((ind) => (
-              <span
-                key={ind.name}
-                className="rounded-full border border-border bg-surface-1 px-3 py-1 font-medium text-foreground-muted"
-              >
-                {ind.name}
-              </span>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <div className="section-hairline" aria-hidden="true" />
-
-      {/* 4. SERVICES OVERVIEW (BENTO GRID) */}
+      {/* 2. SERVICES OVERVIEW */}
       <Section id="services">
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="What we build"
-              title="End-to-end software services under one roof"
-              description="From early MVP architecture to mobile apps, e-commerce storefronts, AI automation, and cloud infrastructure — pick one service or combine a complete product team."
+              eyebrow="Our Services"
+              title="Everything you need to build and grow your software"
+              description="Hire us for a single service — or let our team handle design, development, AI, testing, and launch from start to finish."
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {featuredServices.map((service, idx) => {
-              const isWide = idx === 0 || idx === 5;
-              return (
-                <Reveal
-                  key={service.slug}
-                  delay={idx * 0.05}
-                  className={cn("h-full", isWide && "lg:col-span-2")}
-                >
-                  <ServiceCard service={service} featuredWide={isWide} />
-                </Reveal>
-              );
-            })}
-          </div>
+          <ServicesShowcase />
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-10 text-center">
             <Link
               href="/services"
-              className={cn(buttonVariants({ variant: "primary", size: "lg" }))}
-            >
-              Explore all {services.length} services
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/services/api-integrations"
               className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
             >
-              APIs, Cloud &amp; Maintenance
+              Explore detailed service pages
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </Container>
       </Section>
 
-      {/* 4. WHY CHOOSE CODENESTTECH */}
-      <Section subtle id="why-us">
+      {/* 3. SOLUTIONS WE BUILD + PRODUCT FEATURES */}
+      <Section subtle id="solutions">
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="Why CodeNestTech"
-              title="Built like a real engineering partner, not a middleman agency"
-              description="Clients work with us because communication stays direct, code stays readable, and handover is always clean."
+              eyebrow="Solutions & Industries"
+              title="Products built around real business workflows"
+              description="From startups launching MVPs to established companies replacing fragmented systems across industries."
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {whyChooseUs.map((item, idx) => {
-              const Icon = whyIconMap[item.icon];
-              return (
-                <Reveal key={item.title} delay={idx * 0.04} className="h-full">
-                  <Card className="h-full">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-[#F97316] dark:bg-orange-500/15">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
-                      {item.description}
-                    </p>
-                  </Card>
-                </Reveal>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-
-      {/* 5. HOW WE WORK (STICKY STORYTELLING) */}
-      <div className="section-hairline" aria-hidden="true" />
-      <Section id="process">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="How we work"
-              title="A calm, transparent 5-step process"
-              description="Click any phase to inspect the concrete deliverables, artifacts, and checkpoints behind every build."
-            />
-          </Reveal>
-
-          <div className="mt-12">
-            <ProcessStorytelling />
-          </div>
-        </Container>
-      </Section>
-
-      {/* 6. HIRE A TEAM BAND */}
-      <Section subtle id="hire-models">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              eyebrow="Flexible engagement"
-              title="Hire a project pod or dedicated developers"
-              description="Whether you want a defined MVP delivered end to end or an engineer embedded inside your team, choose the model that matches your stage."
-            />
-          </Reveal>
-
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {engagementModels.map((model, idx) => (
-              <Reveal key={model.id} delay={idx * 0.06} className="h-full">
-                <Card
-                  className={cn(
-                    "relative flex h-full flex-col",
-                    model.featured &&
-                      "border-[#1E3A8A] ring-1 ring-[#1E3A8A]/30 shadow-card dark:border-blue-500"
-                  )}
-                >
-                  {model.featured && (
-                    <Badge variant="accent" className="absolute -top-3 right-6">
-                      Most flexible
-                    </Badge>
-                  )}
-                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-blue">
-                    {model.billing}
-                  </p>
-                  <h3 className="mt-2 font-heading text-xl font-bold text-foreground">
-                    {model.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-foreground-muted">{model.bestFor}</p>
-
-                  <p className="mt-4 rounded-xl bg-background-subtle px-3.5 py-2.5 font-mono text-xs text-foreground-subtle border border-border">
-                    {model.ratePlaceholder}
-                  </p>
-
-                  <ul className="mt-5 flex-1 space-y-2.5 text-sm text-foreground-muted">
-                    {model.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    href="/hire#request"
-                    className={cn(
-                      buttonVariants({
-                        variant: model.featured ? "accent" : "secondary",
-                        size: "md",
-                      }),
-                      "mt-6 w-full"
-                    )}
-                  >
-                    {model.ctaLabel}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </Card>
-              </Reveal>
+          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
+            {SOLUTIONS_LIST.map((solution) => (
+              <span
+                key={solution}
+                className="rounded-full border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-foreground shadow-soft"
+              >
+                {solution}
+              </span>
             ))}
           </div>
 
-          <p className="mt-6 text-center text-sm text-foreground-muted">
-            Are you a skilled freelancer or remote developer?{" "}
-            <Link href="/freelancers" className="font-semibold text-brand-blue hover:underline">
-              Apply to join our vetted partner network →
-            </Link>
-          </p>
+          <div className="mt-12 rounded-3xl border border-border bg-surface-elevated p-6 shadow-soft sm:p-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
+                Product Features We Deliver
+              </p>
+              <p className="text-xs text-foreground-subtle">
+                Built cleanly, documented, and ready to extend
+              </p>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {PRODUCT_FEATURES.map((feature) => (
+                <div
+                  key={feature}
+                  className="flex items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2.5 text-xs font-semibold text-foreground"
+                >
+                  <Check className="h-3.5 w-3.5 shrink-0 text-success" aria-hidden="true" />
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </Container>
       </Section>
 
-      {/* 7. FEATURED PROJECTS */}
-      <Section id="work">
+      {/* 4. FEATURED PROJECTS */}
+      <Section id="portfolio">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end mb-10">
             <SectionHeading
               align="left"
-              eyebrow="Featured work"
-              title="Selected case studies & reference builds"
-              description="Explore how our practices architect multi-tenant SaaS platforms, AI assistants, and commerce systems with clean handover."
+              eyebrow="Portfolio"
+              title="Featured builds & reference concepts"
+              description='Demo work is transparently labeled "Concept" or "In-house" until real client case studies are approved for publishing.'
             />
             <Link
               href="/work"
               className={cn(buttonVariants({ variant: "secondary", size: "md" }), "shrink-0")}
             >
-              View all work
+              View full portfolio
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((project, idx) => (
-              <Reveal key={project.slug} delay={idx * 0.06} className="h-full">
-                <ProjectCard project={project} />
+          <FeaturedProjectsFilter />
+        </Container>
+      </Section>
+
+      {/* 5. DEVELOPMENT PROCESS (8-STAGE INTERACTIVE TIMELINE) */}
+      <Section subtle id="process">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Development Process"
+              title="From Idea to Production, Every Sprint"
+              description="Click any of the 8 stages to see the exact deliverables and outcomes you receive."
+            />
+          </Reveal>
+
+          <div className="mt-12">
+            <DeliveryTimeline />
+          </div>
+        </Container>
+      </Section>
+
+      {/* 6. TECH STACK */}
+      <Section id="tech-stack">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Tech Stack"
+              title="Modern, proven tools across every layer"
+              description="We rely on well-supported technologies that stay fast, secure, and straightforward to maintain."
+            />
+          </Reveal>
+
+          <div className="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {PHASE1_TECH_STACK.map((tech) => (
+              <div
+                key={tech.name}
+                className="rounded-2xl border border-border bg-surface-elevated p-4 text-center shadow-soft transition-colors hover:border-border-strong"
+              >
+                <p className="font-heading text-sm font-bold text-foreground">{tech.name}</p>
+                <p className="mt-0.5 text-[11px] font-medium text-foreground-subtle">
+                  {tech.layer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* 7. WHY CHOOSE US / HOW WE CONTRIBUTE */}
+      <Section subtle id="why-us">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow="How We Contribute"
+              title="Why growing businesses choose CodeNestTech"
+              description="Built to feel like a dependable internal engineering partner — focused on outcomes, quality, and clear communication."
+            />
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {WHY_CHOOSE_PILLARS.map((pillar, idx) => (
+              <Reveal key={pillar.title} delay={idx * 0.04} className="h-full">
+                <Card className="h-full p-6">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-blue-soft font-mono text-xs font-extrabold text-brand-blue">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-bold text-foreground">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
+                    {pillar.description}
+                  </p>
+                </Card>
               </Reveal>
             ))}
           </div>
         </Container>
       </Section>
 
-      {/* 8. TECHNOLOGIES */}
-      <Section subtle id="technologies">
+      {/* 8. SERVICE PLANS */}
+      <Section id="plans">
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="Tech stack"
-              title="Modern, proven technologies we ship with"
-              description="We stick to well-supported frameworks and cloud tools that stay easy to hire for and maintain."
+              eyebrow="Service Plans"
+              title="Flexible ways to build with our team"
+              description="Clear deliverables and team composition upfront. Every engagement starts with a tailored scope and quote."
             />
           </Reveal>
-          <div className="mt-10">
-            <TechStackTabs />
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {SERVICE_PLANS.map((plan) => (
+              <Card
+                key={plan.id}
+                className={cn(
+                  "flex h-full flex-col p-7",
+                  plan.featured &&
+                  "border-blue-500 ring-1 ring-blue-500/25 shadow-card dark:border-blue-400"
+                )}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand-blue">
+                      {plan.tagline}
+                    </p>
+                    <h3 className="mt-1 font-heading text-2xl font-extrabold text-foreground">
+                      {plan.name}
+                    </h3>
+                  </div>
+                  {plan.featured && (
+                    <span className="rounded-full bg-gradient-to-r from-[#1E3A8A] to-violet-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                      Popular
+                    </span>
+                  )}
+                </div>
+
+                <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
+                  {plan.description}
+                </p>
+
+                <div className="mt-5 space-y-2 rounded-2xl border border-border bg-background-subtle p-4 text-xs">
+                  <div className="flex justify-between gap-3">
+                    <span className="text-foreground-subtle">Team</span>
+                    <span className="font-semibold text-foreground text-right">{plan.team}</span>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <span className="text-foreground-subtle">Timeline</span>
+                    <span className="font-mono text-foreground-muted text-right">{plan.timeline}</span>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <span className="text-foreground-subtle">Support</span>
+                    <span className="font-mono text-foreground-muted text-right">{plan.support}</span>
+                  </div>
+                </div>
+
+                <ul className="mt-5 flex-1 space-y-2.5 text-sm text-foreground-muted">
+                  {plan.deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href="/quote"
+                  className={cn(
+                    buttonVariants({
+                      variant: plan.featured ? "accent" : "secondary",
+                      size: "md",
+                    }),
+                    "mt-7 w-full"
+                  )}
+                >
+                  {plan.price}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Card>
+            ))}
           </div>
         </Container>
       </Section>
 
-      {/* 9. TESTIMONIALS (clearly labeled placeholders) */}
-      <Section id="testimonials">
+      {/* 9. ABOUT AND TEAM */}
+      <Section subtle id="about">
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="Client feedback"
-              title="Built for trust, clarity, and repeat work"
-              description="We never publish fake reviews. These testimonial slots are clearly marked placeholders ready for real client feedback."
+              eyebrow="About & Team"
+              title="Multidisciplinary builders aligned around your launch"
+              description="Replace founder and team placeholders below with verified names, photos, and stories before going live."
             />
           </Reveal>
-          <div className="mt-10">
-            <TestimonialsCarousel />
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-12">
+            {/* Founder + Mission/Vision */}
+            <Card className="lg:col-span-5 flex flex-col justify-between p-7">
+              <div>
+                <div className="flex items-center gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-violet-600 font-heading text-lg font-extrabold text-white">
+                    FN
+                  </div>
+                  <div>
+                    <p className="font-heading text-lg font-bold text-foreground">
+                      [ADD Founder Name]
+                    </p>
+                    <p className="text-xs font-medium text-foreground-subtle">
+                      Founder · [ADD Photo &amp; Bio]
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+                  [ADD Founder Story: 2–3 concise, honest sentences on why CodeNestTech exists and
+                  the types of digital products the team builds.]
+                </p>
+              </div>
+
+              <div className="mt-6 grid gap-3 border-t border-border pt-5 sm:grid-cols-2">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
+                    <Target className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+                    Mission
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-foreground-muted">
+                    Turn ideas into reliable, maintainable digital products with honest execution.
+                  </p>
+                </div>
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
+                    <Telescope className="h-3.5 w-3.5 text-violet-500" aria-hidden="true" />
+                    Vision
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-foreground-muted">
+                    Be the trusted end-to-end engineering partner for startups and global SMEs.
+                  </p>
+                </div>
+              </div>
+            </Card>
+
+            {/* Team Roles Grid */}
+            <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+              {TEAM_ROLES_PREVIEW.map((member) => (
+                <Card key={member.role} className="p-5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-blue-soft text-brand-blue">
+                      <Users className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-heading text-sm font-bold text-foreground">
+                      {member.role}
+                    </h3>
+                  </div>
+                  <p className="mt-2.5 text-xs leading-relaxed text-foreground-muted">
+                    {member.focus}
+                  </p>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/about"
+              className={cn(buttonVariants({ variant: "secondary", size: "md" }))}
+            >
+              Read more about CodeNestTech
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </Container>
       </Section>
 
-      {/* 10. FAQ */}
+      {/* 10. WORK EXPERIENCE & VERIFIED CERTIFICATES */}
+      <Section id="credentials">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Experience & Credentials"
+              title="Verified experience and certificates"
+              description="Reserved placeholder cards — add only verified dates, milestones, issuers, and public verification links."
+            />
+          </Reveal>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-12">
+            {/* Experience Timeline */}
+            <div className="lg:col-span-5 space-y-4">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
+                Experience Timeline
+              </p>
+              {EXPERIENCE_TIMELINE_PLACEHOLDERS.map((item, idx) => (
+                <Card key={idx} className="p-5">
+                  <p className="font-mono text-[11px] font-bold text-brand-orange">{item.period}</p>
+                  <h3 className="mt-1 font-heading text-sm font-bold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-foreground-muted">
+                    {item.detail}
+                  </p>
+                </Card>
+              ))}
+            </div>
+
+            {/* Verified Certificates */}
+            <div className="lg:col-span-7 space-y-4">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
+                Verified Certificates
+              </p>
+              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                {CERTIFICATE_PLACEHOLDERS.map((cert, idx) => (
+                  <Card key={idx} className="flex flex-col justify-between p-5 border-dashed">
+                    <div>
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-surface-2 text-foreground-muted">
+                        <Award className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-3 font-heading text-sm font-bold text-foreground">
+                        {cert.name}
+                      </h3>
+                      <p className="mt-1.5 text-xs text-foreground-muted">{cert.holder}</p>
+                      <p className="mt-0.5 text-[11px] text-foreground-subtle">{cert.issuer}</p>
+                    </div>
+                    <div className="mt-4 border-t border-border pt-3 text-[11px] font-mono text-foreground-subtle">
+                      {cert.date} · [ADD Link]
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 11. TESTIMONIALS — intentionally hidden until real verified reviews are added */}
+      {REAL_TESTIMONIALS.length > 0 && (
+        <Section subtle id="testimonials">
+          <Container>
+            <SectionHeading
+              eyebrow="Testimonials"
+              title="What clients say about working with us"
+            />
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {REAL_TESTIMONIALS.map((t) => (
+                <Card key={t.id} className="p-6">
+                  <p className="text-sm leading-relaxed text-foreground-muted">&ldquo;{t.quote}&rdquo;</p>
+                  <p className="mt-4 font-heading text-sm font-bold text-foreground">{t.author}</p>
+                  <p className="text-xs text-foreground-subtle">
+                    {t.role}, {t.company}
+                  </p>
+                </Card>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* 12. FAQ */}
       <Section subtle id="faq">
         <Container className="max-w-4xl">
           <Reveal>
             <SectionHeading
               eyebrow="FAQ"
               title="Common questions before starting"
-              description="Straight answers on pricing, ownership, time zones, NDAs, and ongoing support."
+              description="Straight answers on scope, ownership, timelines, time zones, and ongoing support."
             />
           </Reveal>
           <div className="mt-10">
@@ -481,40 +620,48 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* 11. FINAL CTA + QUICK ENQUIRY FORM */}
-      <Section id="enquiry">
+      {/* 13. LET'S CONNECT */}
+      <Section id="connect">
         <Container>
-          <div className="overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#0f1f4d] via-[#1E3A8A] to-[#172554] p-6 shadow-glow sm:p-10 lg:p-12">
+          <div className="overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-[#0B1226] via-[#1E3A8A] to-[#312E81] p-6 shadow-glow sm:p-10 lg:p-12">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6 text-white">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-orange-200">
-                  Start a conversation
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-sky-200">
+                  Let&apos;s Connect
                 </span>
                 <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  Tell us what you&apos;re building. We&apos;ll reply honestly within 24 hours.
+                  Hire a team that can build your business end to end.
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-blue-100/90 sm:text-base">
-                  Share a quick summary and we&apos;ll respond with practical thoughts on approach,
-                  stack, and rough timeline — or book a free 30-minute discovery call directly.
+                  Tell us about your idea, timeline, or product roadmap. Our engineering team will
+                  reply directly with clear next steps.
                 </p>
 
-                <ul className="mt-6 space-y-2.5 text-sm text-blue-100">
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
-                    Direct reply from an engineer, not a scripted sales bot
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
-                    Happy to sign an NDA before sharing sensitive details
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
-                    Prefer a live chat?{" "}
-                    <Link href="/contact#book" className="underline text-white font-semibold">
-                      Pick a call slot →
-                    </Link>
-                  </li>
-                </ul>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href="/quote"
+                    className={cn(buttonVariants({ variant: "accent", size: "md" }))}
+                  >
+                    Get a Quote
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/20"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={`mailto:${siteConfig.contact.email}`}
+                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/20"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Email
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-6">
@@ -523,7 +670,7 @@ export default function HomePage() {
                     Quick Project Enquiry
                   </h3>
                   <p className="mb-5 mt-1 text-xs text-foreground-subtle">
-                    No spam, no obligation. Usually replied within one business day.
+                    Share a short summary and we&apos;ll follow up directly.
                   </p>
                   <QuickEnquiryForm />
                 </div>
