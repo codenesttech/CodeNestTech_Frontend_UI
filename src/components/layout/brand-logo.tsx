@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Dual-theme CodeNestTech logo mark using CSS theme swapping
- * so there is zero flicker on load in both dark and light modes.
+ * Dual-theme CodeNestTech logo mark ("From Nest to Code" motif)
+ * Swapped via CSS classes so there is zero flicker between Dark and Light modes.
  */
 export function BrandLogo({
   showTagline = false,
@@ -27,31 +27,34 @@ export function BrandLogo({
         aria-hidden="true"
         className={cn(iconBox, "rounded-xl dark:hidden shrink-0")}
       >
-        <rect width="64" height="64" rx="15" fill="#1E3A8A" />
+        <rect width="64" height="64" rx="16" fill="#1E3A8A" />
+        {/* Nest arc */}
         <path
-          d="M24 19L13 32L24 45"
+          d="M15 38C22 48 42 48 49 38"
+          stroke="rgba(255,255,255,0.45)"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        {/* Code brackets */}
+        <path
+          d="M24 20L15 30L24 40"
           stroke="#FFFFFF"
-          strokeWidth="5.5"
+          strokeWidth="4.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          d="M40 19L51 32L40 45"
+          d="M40 20L49 30L40 40"
           stroke="#FFFFFF"
-          strokeWidth="5.5"
+          strokeWidth="4.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <path
-          d="M35.5 16L28.5 48"
-          stroke="#FB923C"
-          strokeWidth="5.5"
-          strokeLinecap="round"
-        />
-        <circle cx="48" cy="16" r="4" fill="#FB923C" />
+        {/* Glowing idea node */}
+        <circle cx="32" cy="27" r="4.5" fill="#FF8A3D" />
       </svg>
 
-      {/* Dark mode mark (brighter ring & surface contrast) */}
+      {/* Dark mode mark */}
       <svg
         viewBox="0 0 64 64"
         fill="none"
@@ -63,32 +66,32 @@ export function BrandLogo({
           y="1"
           width="62"
           height="62"
-          rx="14"
-          fill="#151D35"
-          stroke="rgba(96,165,250,0.45)"
+          rx="15"
+          fill="#131C35"
+          stroke="rgba(76,141,255,0.45)"
           strokeWidth="2"
         />
         <path
-          d="M24 19L13 32L24 45"
-          stroke="#E6EAF5"
-          strokeWidth="5.5"
+          d="M15 38C22 48 42 48 49 38"
+          stroke="rgba(76,141,255,0.55)"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M24 20L15 30L24 40"
+          stroke="#E8ECF7"
+          strokeWidth="4.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          d="M40 19L51 32L40 45"
-          stroke="#E6EAF5"
-          strokeWidth="5.5"
+          d="M40 20L49 30L40 40"
+          stroke="#E8ECF7"
+          strokeWidth="4.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <path
-          d="M35.5 16L28.5 48"
-          stroke="#FB923C"
-          strokeWidth="5.5"
-          strokeLinecap="round"
-        />
-        <circle cx="48" cy="16" r="4" fill="#3B82F6" />
+        <circle cx="32" cy="27" r="4.5" fill="#FF8A3D" />
       </svg>
 
       <div className="flex flex-col leading-none">
@@ -99,7 +102,7 @@ export function BrandLogo({
           )}
         >
           CodeNest
-          <span className="text-[#C2410C] dark:text-[#FB923C]">Tech</span>
+          <span className="text-[#C2410C] dark:text-[#FF8A3D]">Tech</span>
         </span>
         {showTagline && (
           <span className="mt-0.5 hidden text-[10px] font-medium tracking-wide text-foreground-subtle sm:block">
