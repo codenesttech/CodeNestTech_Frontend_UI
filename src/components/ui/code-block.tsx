@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { codeToHtml } from "shiki";
 import { CodeBlockCopyButton } from "@/components/ui/code-block-copy";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,9 @@ export async function CodeBlock({
   filename?: string;
   className?: string;
 }) {
+  "use cache";
+  cacheLife("max");
+
   const html = await codeToHtml(code.trim(), {
     lang,
     themes: {
